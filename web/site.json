@@ -1,6 +1,6 @@
 {
   "title": "HUNTER×HUNTER TRPG",
-  "version": "Ver.0.6 / 試遊用",
+  "version": "Ver.0.7 / 読みやすさ整理・試遊用",
   "pages": [
     {
       "source": "web/index.md",
@@ -73,6 +73,11 @@
       "group": "プレイ用資料"
     },
     {
+      "source": "play/provisional-rules.md",
+      "title": "暫定・検証中の項目一覧",
+      "group": "プレイ用資料"
+    },
+    {
       "source": "play/glossary.md",
       "title": "用語集",
       "group": "プレイ用資料"
@@ -108,5 +113,11 @@
       "title": "二次創作・権利の方針",
       "group": "このサイトについて"
     }
+  ],
+  "images": [
+    "web/assets/diagrams/aura.svg",
+    "web/assets/diagrams/hatsu.svg",
+    "web/assets/diagrams/turn.svg",
+    "web/assets/diagrams/wounds.svg"
   ]
 }

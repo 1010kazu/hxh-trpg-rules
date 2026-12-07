@@ -81,7 +81,7 @@ def rule_values(mapped):
     if len(names) != count or len(set(names)) != count:
         raise ValueError('能力値の一覧と種類数が一致しません')
     low, high = one(r'^値は(\d+)～(\d+)。$', ability, '能力値範囲')
-    skills = one(r'^#{2,6} 暫定技能\n\n([^\n]+)。$', skill, '技能一覧').split('、')
+    skills = one(r'^#{2,6} (?:技能一覧|暫定技能)\n\n([^\n]+)。$', skill, '技能一覧').split('、')
     if len(set(skills)) != len(skills):
         raise ValueError('技能一覧が重複しています')
     aura = one(r'^最大オーラ＝([^\n]+)$', mapped[8].replace('**', ''), '最大オーラ式')
@@ -166,9 +166,9 @@ class Validator:
         ids = re.findall(r'^\| (A\d+) \|', ledger, re.M)
         rule_text = '\n'.join(prose(read(p)) for p in sorted(self.path('rules').glob('*.md')))
         definitions = re.findall(r'<a id="(a\d+)"></a>', rule_text)
-        self.check(len(ids) == len(set(ids)), '暫定補足台帳のIDが重複しています')
-        self.check(len(definitions) == len(set(definitions)), '暫定補足の本文定義が重複しています')
-        self.check({x.lower() for x in ids} == set(definitions), '暫定補足台帳と本文定義に不足があります')
+        self.check(len(ids) == len(set(ids)), '補足台帳のIDが重複しています')
+        self.check(len(definitions) == len(set(definitions)), '補足の本文定義が重複しています')
+        self.check({x.lower() for x in ids} == set(definitions), '補足台帳と本文定義に不足があります')
         self.counts['supplements'] = len(ids)
 
     def samples(self, rules):
@@ -241,7 +241,7 @@ class Validator:
 
     def run(self):
         for label, action in [('原文・対応表', self.sources), ('相対参照', self.links),
-                              ('暫定補足', self.supplements), ('計算例', self.calculations)]:
+                              ('補足の採用履歴', self.supplements), ('計算例', self.calculations)]:
             try:
                 result = action()
                 if label == '原文・対応表':

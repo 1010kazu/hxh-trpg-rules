@@ -1,8 +1,8 @@
 # HUNTER×HUNTER TRPG
 
-**Ver.0.6 統合版・実卓未検証（2026-11-23）**
+**Ver.0.7 統合版・実卓未検証（2026-12-08）**
 
-[Ver.0.6の通読用本文](rules/ver-0.6.md)。章別本文とプレイ資料も同じ版を参照する。
+[Ver.0.7の通読用本文](rules/ver-0.7.md)。章別本文とプレイ資料も同じ版を参照する。
 
 原作の世界を舞台に、念能力を自分で設計して遊ぶ非公式TRPG。念を習得済みの人物となり、依頼・探索・調査・交渉・戦闘に挑む。原作既読・TRPG初心者を対象としている。実卓でのバランス検証は未実施。
 
@@ -10,7 +10,7 @@
 
 **[公開ルールブックを読む](https://1010kazu.github.io/hxh-trpg-rules/)**
 
-章メニュー・ページ内目次・検索・スマートフォン表示・印刷に対応した閲覧サイトを用意しています。ルール本文・プレイ資料・GM用シナリオ・権利表記の19ページを掲載対象とし、制作資料・AI試遊記録・保存原文は掲載しません。GitHub Pagesで公開し、mainへの更新時に検証・再公開します。
+章メニュー・ページ内目次・検索・スマートフォン表示・印刷に対応した閲覧サイトを用意しています。ルール本文・プレイ資料・GM用シナリオ・権利表記の20ページを掲載対象とし、制作資料・AI試遊記録・保存原文は掲載しません。GitHub Pagesで公開し、mainへの更新時に検証・再公開します。
 
 ローカルで読むには、リポジトリのルートで次を実行してください。
 
@@ -52,7 +52,7 @@ python3 -m venv .venv
 
 - [キャラクターシート](play/character-sheet.md)／[発の設計シート](play/hatsu-sheet.md)
 - [サンプルPCと発](play/sample-characters.md)
-- [早見表](play/quick-reference.md)／[用語集](play/glossary.md)
+- [早見表](play/quick-reference.md)／[用語集](play/glossary.md)／[暫定・検証中の項目一覧](play/provisional-rules.md)
 
 ## 二次創作・権利について
 
@@ -62,7 +62,7 @@ python3 -m venv .venv
 
 **[検討課題のIssue一覧](https://github.com/1010kazu/hxh-trpg-rules/issues)**で暫定補足・バランス調整・裁定整理を検討する。`種類:`・`分野:`・`状況:` のラベルで絞り込める。A番号は[暫定補足台帳](design/supplements.md)、Q番号とAI試遊のT番号は[調整課題](design/open-questions.md)から参照できる。議論と進捗はIssue、現行のルール定義は本文に残す。採用時はユーザーとの合意と必要な反映・検証・AI試遊を終え、見送り時は理由を残してクローズする。
 
-[原文Ver.0.2](sources/ver-0.2.md)を保存し、[55節の対応表](design/source-map.md)で移植先を追跡している。原文の数値は維持し、不足処理は本文の「暫定補足 Axx」に明示した。原文の暫定値・要テスト項目は引き続き暫定扱い。
+[原文Ver.0.2](sources/ver-0.2.md)を保存し、[55節の対応表](design/source-map.md)で移植先を追跡している。原文の数値は維持し、採用済みの補足を本文の定義へ統合した。原文の暫定値・要テスト項目は[暫定・検証中の項目一覧](play/provisional-rules.md)へまとめ、検証の理由と本文への導線を用意した。A番号と採用履歴は保持している。
 
 [制作規約](AGENTS.md)／[制作スキル](skills/hxh-rulebook/SKILL.md)／[暫定補足台帳](design/supplements.md)／[調整課題](design/open-questions.md)／[変更履歴](design/changelog.md)／[検証記録](design/verification.md)／[AI試遊記録・GM用の秘密あり](design/playtests/2026-10-18-ver-0.2-baseline.md)／[更新・検証・保存の手順](design/workflow.md)
 

@@ -48,6 +48,14 @@ def load_pages(root):
         page['output'] = {'web/index.md': 'index.html', 'NOTICE.md': 'notice.html'}.get(source, str(Path(source).with_suffix('.html')))
     if not {'web/index.md', 'NOTICE.md'}.issubset(seen):
         raise ValueError('入口または権利表記ページがありません')
+    for source in config.get('images', []):
+        path = root / source
+        if (not source.startswith('web/assets/diagrams/') or '..' in Path(source).parts
+                or path.suffix != '.svg' or not path.is_file() or path.is_symlink()
+                or (root / 'web/assets/diagrams').resolve() not in path.resolve().parents):
+            raise ValueError('公開対象外または不正な図のパスです: ' + source)
+    if len(config.get('images', [])) != len(set(config.get('images', []))):
+        raise ValueError('図の掲載元が重複しています')
     return config
 
 
@@ -71,6 +79,23 @@ def project_links(body, source, output, outputs):
             link += '#' + parts.fragment
         return '<a href="{}">{}</a>'.format(html.escape(link, quote=True), label)
     return re.sub(r'<a href="([^"]*)">(.*?)</a>', rewrite, body, flags=re.S)
+
+
+def project_images(body, source, output, images):
+    """宣言した図だけを公開パスへ変換し、図に代替説明を要求する。"""
+    def rewrite(match):
+        tag = match.group(0)
+        src = re.search(r'\bsrc="([^"]*)"', tag)
+        alt = re.search(r'\balt="([^"]*)"', tag)
+        if src is None or alt is None or not html.unescape(alt.group(1)).strip():
+            raise ValueError('図には代替説明が必要です: ' + source)
+        parts = urlsplit(html.unescape(src.group(1)))
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parts.path)))
+        if parts.scheme or parts.netloc or parts.query or parts.fragment or target not in images:
+            raise ValueError('公開対象外の図です: ' + src.group(1))
+        url = html.escape(relative_url(output, images[target]), quote=True)
+        return tag[:src.start(1)] + url + tag[src.end(1):]
+    return re.sub(r'<img\b[^>]*>', rewrite, body)
 
 
 def navigation(pages, current):
@@ -178,6 +203,8 @@ def build(root, output):
     output.mkdir(parents=True, exist_ok=True)
     outputs = {page['source']: page['output'] for page in config['pages']}
     outputs['README.md'] = 'index.html'
+    images = {source: source[len('web/'):] for source in config.get('images', [])}
+    outputs.update(images)
     search = []
     for index, page in enumerate(config['pages']):
         source = (root / page['source']).read_text(encoding='utf-8')
@@ -185,14 +212,19 @@ def build(root, output):
         source = re.sub(r'(\*\*[^\n]+\*\*)\n(?=- )',r'\1\n\n',source)
         converter = markdown.Markdown(extensions=['tables','fenced_code','toc','sane_lists'],
                                       extension_configs={'toc': {'toc_depth':'2-3'}})
-        body = project_links(converter.convert(source), page['source'], page['output'], outputs)
+        body = project_images(converter.convert(source), page['source'], page['output'], images)
+        body = project_links(body, page['source'], page['output'], outputs)
         path = output / page['output']
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(template(config,page,body,converter.toc,
                                  config['pages'][index-1] if index else None,
                                  config['pages'][index+1] if index+1<len(config['pages']) else None),encoding='utf-8')
         search.append(dict(title=page['title'],url=page['output'],text=plain(body),gm=page.get('gm',False)))
-    shutil.copytree(root/'web/assets',output/'assets')
+    # スタイルと操作用コード、明示した図だけを掲載する。
+    for source in ['web/assets/style.css', 'web/assets/app.js', *config.get('images', [])]:
+        target = output / source[len('web/'):]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / source, target)
     (output/'search.json').write_text(json.dumps(search,ensure_ascii=False),encoding='utf-8')
     (output/'.nojekyll').touch()
     verify_site(output)

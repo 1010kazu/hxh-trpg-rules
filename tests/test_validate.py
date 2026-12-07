@@ -100,6 +100,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_pc_name_is_not_fixed(self):
         self.edit('play/sample-characters.md', 'id="akira"', 'id="new-hero"')
+        self.edit('play/sample-characters.md', '#akira)', '#new-hero)')
         self.assertEqual(self.errors(), '')
 
     def test_bad_skill_total_is_detected(self):

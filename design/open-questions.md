@@ -121,3 +121,7 @@ IDは初回試遊記録内の番号と対応する。既存ルールの変更は
 [#65](https://github.com/1010kazu/hxh-trpg-rules/issues/65)は導入方式維持と連戦方式の選択追加、[#66](https://github.com/1010kazu/hxh-trpg-rules/issues/66)は数値維持と停止・救援・搬送準備、[#67](https://github.com/1010kazu/hxh-trpg-rules/issues/67)は係数維持と新系統適性を含む拡張例をユーザー承認に基づき採用。[比較記録・GM用の秘密あり](playtests/2026-11-23-ver-0.6-review.md)と[統合試遊・GM用の秘密あり](playtests/2026-11-23-ver-0.6.md)を参照。
 
 具体的な継続課題がない場合は次版を自動作成しない運用も承認済み。実卓・長期キャンペーン・全組合せは未検証であり、この限界と、実際に発見した対応課題を区別する。管理 [#68](https://github.com/1010kazu/hxh-trpg-rules/issues/68)で完了判断を記録する。
+
+## Ver.0.7の表記と分類
+
+[全A/Qの評価](ver-0.7-status-review.md)を照合し、採用済み手順の暫定表記を通常本文へ統合。数値を変更せず、Q01〜Q29の検証対象を[読者向けP01〜P10](../play/provisional-rules.md)へ整理した。採用完了と実卓・長期バランスの確認を分ける。過去Issueの履歴は保持し、未検証というだけで再オープンや新課題の量産を行わない。具体的な問題が見つかった場合に次版の対象として検討する。
