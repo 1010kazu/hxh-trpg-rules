@@ -48,3 +48,9 @@ A08の練の満了、A16の手番開始、A17〜A18の固定物の遮蔽・携�
 ## Ver.0.6の採用
 
 ユーザーが3案と本文反映を承認。A22の導入方式を維持し、[連戦向け銃器弾薬の選択方式](../rules/08-equipment-and-recovery.md#sustained-ammunition)を追加。A19〜A21の負傷・救命数値とA23の成長係数を維持し、GMの搬送準備と拡張時の適性・容量の確認例を補った。管理は [#68](https://github.com/1010kazu/hxh-trpg-rules/issues/68)、個別課題は [#65](https://github.com/1010kazu/hxh-trpg-rules/issues/65)・[#66](https://github.com/1010kazu/hxh-trpg-rules/issues/66)・[#67](https://github.com/1010kazu/hxh-trpg-rules/issues/67)。表の過去の確認状況は保持。統合確認は[試遊・GM用の秘密あり](playtests/2026-11-23-ver-0.6.md)に記録する。
+
+## Ver.0.7の表示整理
+
+A01〜A24は全件の採用記録を再照合し、採用済みの手順を本文の通常定義へ統合した。A番号・アンカー・上表の初回確認履歴は保持する。実卓未検証を理由に全手順を暫定扱いしない一方、原文やQ項目の数値・バランス検証は継続する。混在項目は部分ごとに分けた。
+
+[項目別の判断と根拠](ver-0.7-status-review.md)にA24件・Q29件を対応付けた。[読者向け一覧](../play/provisional-rules.md)は内容の要約・注意・定義への導線だけを担い、制作履歴の本台帳と区別する。管理 #72、分類 #73、一覧 #77。

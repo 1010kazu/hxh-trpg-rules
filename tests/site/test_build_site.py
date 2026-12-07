@@ -83,6 +83,66 @@ class SiteTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '公開対象外'):
                 site.load_pages(root)
 
+
+    def copy_source(self, folder):
+        root = Path(folder) / 'repo'
+        shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(
+            '.git', '.agents', '.codex', '.aws', 'tmp', '__pycache__'))
+        return root
+
+    def test_declared_diagrams_are_copied_and_referenced(self):
+        config = site.load_pages(ROOT)
+        images = {source[len('web/'):] for source in config['images']}
+        self.assertTrue(images)
+        refs = set()
+        for path in self.output.rglob('*.html'):
+            parser = site.Links()
+            parser.feed(path.read_text())
+            for ref in parser.refs:
+                target = (path.parent / ref.split('#')[0]).resolve()
+                if target.suffix == '.svg':
+                    refs.add(str(target.relative_to(self.output)))
+        self.assertEqual(refs, images)
+        for source in config['images']:
+            self.assertEqual((self.output / source[len('web/'):]).read_bytes(),
+                             (ROOT / source).read_bytes())
+        self.assertNotIn('../web/assets/', (self.output / 'rules/04-nen.html').read_text())
+
+    def test_unlisted_asset_is_not_published(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy_source(folder)
+            (root / 'web/assets/not-published.txt').write_text('制作メモの秘密')
+            site.build(root, Path(folder) / 'out')
+            self.assertFalse((Path(folder) / 'out/assets/not-published.txt').exists())
+
+    def test_image_cannot_publish_unlisted_material(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy_source(folder)
+            (root / 'design/private.svg').write_text('<svg/>')
+            page = root / 'web/index.md'
+            page.write_text(page.read_text() + '\n![制作資料](../design/private.svg)\n')
+            with self.assertRaisesRegex(ValueError, '公開対象外の図'):
+                site.build(root, Path(folder) / 'out')
+
+    def test_diagram_requires_alternative_description(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy_source(folder)
+            page = root / 'web/index.md'
+            page.write_text(page.read_text() + '\n![](assets/diagrams/aura.svg)\n')
+            with self.assertRaisesRegex(ValueError, '代替説明'):
+                site.build(root, Path(folder) / 'out')
+
+    def test_reader_index_is_published_and_searchable(self):
+        entries = json.loads((self.output / 'search.json').read_text())
+        entry = next(x for x in entries if x['url'] == 'play/provisional-rules.html')
+        self.assertFalse(entry['gm'])
+        index = (self.output / entry['url']).read_text()
+        for number in range(1, 11):
+            self.assertIn('id="p{:02d}"'.format(number), index)
+        self.assertIn('href="../rules/', index)
+        self.assertIn('provisional-rules.html#p02',
+                      (self.output / 'rules/04-nen.html').read_text())
+
     def test_build_does_not_overwrite_an_existing_directory(self):
         with self.assertRaisesRegex(ValueError, '空ではありません'):
             site.build(ROOT, self.output)

@@ -1,6 +1,6 @@
 # キャラクターシート
 
-[作成手順](../rules/03-character-creation.md)／[記入例](sample-characters.md)
+[作成手順と初期値](../rules/03-character-creation.md#a04)／[記入例](sample-characters.md)／[資源の図](../rules/04-nen.md#a05)／[検証中の項目](provisional-rules.md)
 
 ## 人物
 
